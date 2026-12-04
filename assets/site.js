@@ -353,7 +353,7 @@
     LuckyRUS38: ["CarPlay", "Already in Aura"],
   };
   const STOREFRONTS = ["us", "gb", "ca", "au", "de", "fr", "it", "es", "nl", "be", "ch", "at", "se",
-    "no", "dk", "fi", "pl", "cz", "pt", "br", "mx", "ie", "nz", "tr", "jp", "kr", "in", "ru", "ua"];
+    "no", "dk", "fi", "pl", "cz", "pt", "br", "mx", "ie", "nz", "tr", "jp", "kr", "in", "ru", "ua", "rs", "co", "ar", "cl", "hr", "si", "gr", "ro", "hu", "sk", "il", "sg", "hk", "tw", "za"];
   const names = new Intl.DisplayNames(["en"], { type: "region" });
   const month = new Intl.DateTimeFormat("en", { month: "short", year: "numeric" });
   const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -399,8 +399,13 @@
     const shown = all.flat()
       .filter((r) => r.rating >= MIN_RATING && r.body && !seen.has(r.id) && seen.add(r.id))
       .sort((a, b) => b.date - a.date)
-      .slice(0, 9);
-    if (shown.length) list.replaceChildren(...shown.map(card));
+      .slice(0, 12);
+    // Apple's feeds lag days behind the store: the list written in the page stays until they hold more.
+    const written = list.children.length;
+    if (shown.length > written) list.replaceChildren(...shown.map(card));
+    const every = [...new Map(all.flat().map((r) => [r.id, r])).values()];
+    const count = document.getElementById("hero-review-count");
+    if (count && every.length > written) count.textContent = `${every.length} App Store reviews` + (every.every((r) => r.rating === 5) ? ", all five stars" : "");
   });
 
   // La note moyenne de la vitrine américaine, la seule qui en ait assez pour la donner.
