@@ -438,3 +438,9 @@
   new IntersectionObserver(([e]) => pill.classList.toggle("is-hidden", e.isIntersecting))
     .observe(hero);
 })();
+
+// ---------- every feature: open on a wide screen, folded on a phone ----------
+(() => {
+  const more = document.getElementById("also-more");
+  if (more && matchMedia("(min-width: 900px)").matches) more.open = true;
+})();

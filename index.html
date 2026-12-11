@@ -236,7 +236,12 @@
 
   <section class="wrap section also-section" aria-labelledby="also-title">
     <h2 class="h2 also-title reveal" id="also-title">And all the rest.</h2>
-    <ul class="also reveal">
+    <ul class="platforms reveal" aria-label="Highlights">
+      <li>iPhone</li><li>iPad</li><li>Apple Watch</li><li>CarPlay</li><li>Mac</li><li>Apple TV</li><li>Siri</li><li>25 languages</li>
+    </ul>
+    <details class="also-more" id="also-more">
+    <summary class="btn btn-secondary">Every feature</summary>
+    <ul class="also">
       <li><b>Siri</b><span>An artist, album, song, playlist or genre by name, your favourites, a song next or later in the queue, a like for the one playing, and pause, skip, shuffle or repeat. “Play my favourites in Aura”, or «&nbsp;Joue mes favoris sur Aura&nbsp;».</span></li>
       <li><b>25 languages</b><span>The app in 25 languages, from French and German to Japanese, Korean and Chinese. Siri in English, French, Italian, Spanish, German, Catalan and Dutch.</span></li>
       <li><b>CarPlay</b><span>Your library laid out as on the phone: Home with the mixes and the Radar, your Favorites, albums as cover grids with multi-disc albums split by disc, your playlists, every artist from A to Z, your server’s internet radio stations, a Downloaded tab and your offline playlists that play without a connection, and Now Playing with the heart, Up Next and a Radio button that follows the song with similar music.</span></li>
@@ -259,13 +264,14 @@
       <li><b>Shortcuts</b><span>Siri phrases in the Shortcuts app, and aura:// links that play a playlist or an album, shuffled or not, and play, pause or skip.</span></li>
       <li><b>Crossfade</b><span>Gapless by default, or a crossfade of 1 to 12 seconds between songs, in Settings, Sound. Songs from the same album stay gapless.</span></li>
     </ul>
+    </details>
   </section>
 
   <section class="lyrics" id="lyrics" aria-labelledby="lyrics-title">
     <div class="wrap lyrics-head">
       <h2 class="h2 reveal" id="lyrics-title"><span class="line">Every word,</span><span class="line">as it’s sung.</span></h2>
       <div class="reveal d1">
-        <p class="section-lead">Word by word when your server has the timing, line by line when it doesn’t, LRCLIB for the rest. For a duet or a remix, Aura checks the words match the version playing, and Radar previews show their lyrics too. If the timing is off, let Aura time them by ear: it listens to the song on the iPhone and places each line and word. Or set it yourself, a tap as each line starts, and shift it all if your Bluetooth headphones lag. Add your own free Gemini key, and a tap puts a translation in your language under each line.</p>
+        <p class="section-lead">Word by word when your server has the timing, line by line when it doesn’t, LRCLIB for the rest. Off beat? Aura times them by ear, or you tap each line in. One more tap puts a translation under every line.</p>
         <p class="lyrics-hint">Scroll to sing along, or tap a line to jump to it.</p>
       </div>
     </div>
@@ -289,6 +295,11 @@
     <div class="wrap">
       <h2 class="h2 reveal">Your music stays <span class="emph">yours.</span></h2>
       <p class="section-lead reveal d1">Aura talks to the server you set up. There’s no account to create, and nothing is sent to the developer.</p>
+      <div class="confess reveal">
+        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="16" width="68" height="26" rx="9"/><rect x="14" y="54" width="68" height="26" rx="9"/><path d="M28 29h.01M28 67h.01M44 29h22M44 67h22"/></svg>
+        <p class="lead-line">Aura is a client, not a server.</p>
+        <p class="muted-line">It plays the library you host on Navidrome or any Subsonic server. It doesn’t host or provide any music.</p>
+      </div>
 
       <div class="facts">
         <div class="fact reveal">
@@ -309,11 +320,6 @@
         </div>
       </div>
 
-      <div class="confess reveal">
-        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="16" width="68" height="26" rx="9"/><rect x="14" y="54" width="68" height="26" rx="9"/><path d="M28 29h.01M28 67h.01M44 29h22M44 67h22"/></svg>
-        <p class="lead-line">Aura is a client, not a server.</p>
-        <p class="muted-line">It plays the library you host on Navidrome or any Subsonic server. It doesn’t host or provide any music.</p>
-      </div>
     </div>
   </section>
 

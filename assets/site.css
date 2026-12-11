@@ -503,3 +503,25 @@ html::-webkit-scrollbar { display: none; }
 /* The install sheet scrolls on a small iPhone, with Done always in reach. */
 .sheet { overflow-y: auto; }
 .sheet form { position: sticky; bottom: 0; padding-top: 8px; background: var(--surface); }
+
+/* ---------- site, shorter (2026-12-11) ---------- */
+/* Lyrics: the same eight lines, half the scrolling. */
+.lyrics { margin-top: 110px; padding-top: 110px; }
+.js .lyrics-track { height: calc(var(--lines, 8) * 20vh + 100vh); }
+@media (max-width: 700px) { .lyrics { margin-top: 72px; padding-top: 72px; } .js .lyrics-track { height: calc(var(--lines, 8) * 16vh + 100vh); } }
+/* All the rest: where it runs at a glance, every feature a tap away. */
+.platforms { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.platforms li { padding: 8px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink-2); font-size: 15px; font-weight: 500; }
+.also-more { margin-top: 28px; }
+.also-more summary { list-style: none; cursor: pointer; width: fit-content; }
+.also-more summary::-webkit-details-marker { display: none; }
+.also-more[open] summary { display: none; }
+.also-more .also { margin-top: 12px; }
+/* Client, not server: said first, in the section's own colours. */
+.confess { margin-top: 48px; background: var(--l-surface); }
+.confess svg { color: var(--l-accent-text); }
+.confess .muted-line { color: var(--l-ink-2); }
+.confess + .facts { margin-top: 72px; }
+@media (max-width: 760px) { .confess { margin-top: 36px; } .confess + .facts { margin-top: 56px; } }
+/* Six reviews, the rest on the App Store. */
+.reviews .review:nth-child(n+7) { display: none; }
