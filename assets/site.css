@@ -408,7 +408,7 @@ button { font: inherit; color: inherit; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } }
 
 /* ---------- apparitions (cachées seulement si le script tourne) ---------- */
-.js .reveal:not(.revealed) { opacity: 0; transform: translateY(40px); filter: blur(14px); }
+.js .reveal:not(.revealed) { opacity: 0; transform: translateY(24px); }
 .reveal { transition: opacity var(--dur-reveal), transform var(--dur-reveal), filter .45s; }
 .reveal.d1 { transition-delay: 70ms; }
 .reveal.d2 { transition-delay: 120ms; }
@@ -493,3 +493,13 @@ html::-webkit-scrollbar { display: none; }
   .hero-meta { margin-top: 18px; font-size: 13px; }
   .hero-tip { display: none; }
 }
+
+/* ---------- audit 2026-12-11 ---------- */
+/* One App Store button at a time: the bar's appears once the hero's has scrolled away. */
+.js .nav-cta { transition: opacity .25s ease-out; }
+.js .nav-cta.is-hidden { opacity: 0; pointer-events: none; }
+/* The tip lives in the bar, the closing section and the footer, not in the hero. */
+.hero-tip { display: none; }
+/* The install sheet scrolls on a small iPhone, with Done always in reach. */
+.sheet { overflow-y: auto; }
+.sheet form { position: sticky; bottom: 0; padding-top: 8px; background: var(--surface); }

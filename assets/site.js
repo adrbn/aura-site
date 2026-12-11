@@ -350,7 +350,6 @@
   // Ce qu'un avis demandait et qu'Aura fait depuis, par pseudo de l'auteur.
   const SINCE = {
     tj3t3r: ["Sort by artist", "Added in 1.5.1"],
-    LuckyRUS38: ["CarPlay", "Already in Aura"],
   };
   const STOREFRONTS = ["us", "gb", "ca", "au", "de", "fr", "it", "es", "nl", "be", "ch", "at", "se",
     "no", "dk", "fi", "pl", "cz", "pt", "br", "mx", "ie", "nz", "tr", "jp", "kr", "in", "ru", "ua", "rs", "co", "ar", "cl", "hr", "si", "gr", "ro", "hu", "sk", "il", "sg", "hk", "tw", "za"];
@@ -409,7 +408,16 @@
   });
 
   // La note moyenne de la vitrine américaine, la seule qui en ait assez pour la donner.
-  json(`https://itunes.apple.com/lookup?id=${APP}&country=us`).then((d) => {
+  // The lookup API sends no CORS header: read it as JSONP instead.
+  const lookup = new Promise((resolve) => {
+    const cb = "auraLookup" + Date.now();
+    const tag = document.createElement("script");
+    window[cb] = (d) => { resolve(d); delete window[cb]; tag.remove(); };
+    tag.onerror = () => { resolve(null); delete window[cb]; tag.remove(); };
+    tag.src = `https://itunes.apple.com/lookup?id=${APP}&country=us&callback=${cb}`;
+    document.head.append(tag);
+  });
+  lookup.then((d) => {
     const app = d?.results?.[0];
     if (!score || !app?.averageUserRating) return;
     const avg = app.averageUserRating;
@@ -419,4 +427,14 @@
     stars.textContent = "★".repeat(Math.round(avg)) + "☆".repeat(5 - Math.round(avg));
     score.append(stars, ` ${avg.toFixed(1)} out of 5`);
   });
+})();
+
+// ---------- one App Store button at a time ----------
+(() => {
+  "use strict";
+  const pill = document.querySelector(".nav-cta");
+  const hero = document.querySelector(".hero .actions");
+  if (!pill || !hero || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => pill.classList.toggle("is-hidden", e.isIntersecting))
+    .observe(hero);
 })();
